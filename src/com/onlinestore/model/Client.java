@@ -3,11 +3,15 @@ package com.onlinestore.model;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
  * Полный класс сущности «Клиент» интернет-магазина.
- * Обеспечивает инкапсуляцию всех полей и валидацию инвариантов без дублирования кода.
+ * Поддерживает инкапсуляцию, валидацию и перегруженные конструкторы (строка, JSON, Map).
  */
 public class Client {
     public static final BigDecimal REGULAR_CLIENT_THRESHOLD = new BigDecimal("5000.00");
@@ -23,6 +27,9 @@ public class Client {
     private static final Pattern NAME_PATTERN = Pattern.compile("^[А-ЯЁA-Z][а-яёa-z]+(-[А-ЯЁA-Z][а-яёa-z]+)?$");
     private static final Pattern PHONE_PATTERN = Pattern.compile("^\\+7\\d{10}$");
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
+    private static final Pattern JSON_ENTRY_PATTERN = Pattern.compile(
+            "\"([^\"]+)\"\\s*:\\s*(?:\"((?:[^\"\\\\]|\\\\.)*)\"|([^,}\\s]+))"
+    );
 
     private int id;
     private String lastName;
@@ -54,6 +61,132 @@ public class Client {
         setEmail(email);
         setAddress(address);
         setTotalSpent(totalSpent);
+    }
+
+    /**
+     * Перегрузка конструктора для нового клиента (начальная сумма покупок равна 0).
+     */
+    public Client(
+            int id,
+            String lastName,
+            String firstName,
+            String patronymic,
+            LocalDate birthDate,
+            String phone,
+            String email,
+            String address
+    ) {
+        this(id, lastName, firstName, patronymic, birthDate, phone, email, address, BigDecimal.ZERO);
+    }
+
+    /**
+     * Перегрузка конструктора для создания клиента из ассоциативного массива (Map).
+     */
+    public Client(Map<String, String> fields) {
+        this(
+                parseId(requireField(fields, "id")),
+                requireField(fields, "lastName"),
+                requireField(fields, "firstName"),
+                fields.getOrDefault("patronymic", ""),
+                parseBirthDate(requireField(fields, "birthDate")),
+                requireField(fields, "phone"),
+                requireField(fields, "email"),
+                requireField(fields, "address"),
+                parseTotalSpent(fields.getOrDefault("totalSpent", "0"))
+        );
+    }
+
+    /**
+     * Перегрузка конструктора для создания клиента из строки:
+     * автоматически распознаёт JSON-объект ({...}) или строку с разделителем ';'.
+     */
+    public Client(String rawData) {
+        this(parseRawString(rawData));
+    }
+
+    /**
+     * Перегрузка конструктора для создания клиента из строки с произвольным разделителем.
+     */
+    public Client(String delimitedData, String delimiter) {
+        this(parseDelimited(delimitedData, delimiter));
+    }
+
+    private static Map<String, String> parseRawString(String rawData) {
+        requireValid(rawData != null && !rawData.isBlank(), "Входная строка данных не может быть пустой.");
+        String trimmed = rawData.trim();
+        if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
+            return parseJson(trimmed);
+        }
+        return parseDelimited(trimmed, ";");
+    }
+
+    private static Map<String, String> parseJson(String json) {
+        Map<String, String> result = new HashMap<>();
+        Matcher matcher = JSON_ENTRY_PATTERN.matcher(json);
+        while (matcher.find()) {
+            String key = matcher.group(1).trim();
+            String stringValue = matcher.group(2);
+            String primitiveValue = matcher.group(3);
+            if (stringValue != null) {
+                result.put(key, stringValue.replace("\\\"", "\"").replace("\\\\", "\\"));
+            } else if (primitiveValue != null && !"null".equals(primitiveValue)) {
+                result.put(key, primitiveValue.trim());
+            }
+        }
+        requireValid(!result.isEmpty(), "Не удалось разобрать JSON-объект клиента.");
+        return result;
+    }
+
+    private static Map<String, String> parseDelimited(String delimitedData, String delimiter) {
+        requireValid(delimitedData != null && !delimitedData.isBlank(), "Строка с данными клиента не может быть пустой.");
+        requireValid(delimiter != null && !delimiter.isEmpty(), "Разделитель не может быть пустым.");
+
+        String[] parts = delimitedData.split(Pattern.quote(delimiter), -1);
+        requireValid(parts.length == 8 || parts.length == 9,
+                "Ожидалось 8 или 9 полей в строке клиента, получено: " + parts.length);
+
+        Map<String, String> map = new HashMap<>();
+        map.put("id", parts[0].trim());
+        map.put("lastName", parts[1].trim());
+        map.put("firstName", parts[2].trim());
+        map.put("patronymic", parts[3].trim());
+        map.put("birthDate", parts[4].trim());
+        map.put("phone", parts[5].trim());
+        map.put("email", parts[6].trim());
+        map.put("address", parts[7].trim());
+        map.put("totalSpent", parts.length == 9 && !parts[8].isBlank() ? parts[8].trim() : "0");
+        return map;
+    }
+
+    private static String requireField(Map<String, String> fields, String key) {
+        requireValid(fields != null, "Словарь полей клиента не может быть null.");
+        String value = fields.get(key);
+        requireValid(value != null, "Отсутствует обязательное поле: " + key);
+        return value;
+    }
+
+    private static int parseId(String rawId) {
+        try {
+            return Integer.parseInt(rawId.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Некорректный числовой формат id: " + rawId, e);
+        }
+    }
+
+    private static LocalDate parseBirthDate(String rawDate) {
+        try {
+            return LocalDate.parse(rawDate.trim());
+        } catch (DateTimeParseException e) {
+            throw new IllegalArgumentException("Некорректный формат даты рождения (ожидается YYYY-MM-DD): " + rawDate, e);
+        }
+    }
+
+    private static BigDecimal parseTotalSpent(String rawAmount) {
+        try {
+            return new BigDecimal(rawAmount.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Некорректный формат суммы покупок: " + rawAmount, e);
+        }
     }
 
     private static void requireValid(boolean isValid, String errorMessage) {

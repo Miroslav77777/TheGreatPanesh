@@ -4,10 +4,11 @@ import com.onlinestore.model.Client;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Map;
 
 public class Main {
     public static void main(String[] args) {
-        Client client = new Client(
+        Client client1 = new Client(
                 1,
                 "Иванов",
                 "Иван",
@@ -19,23 +20,29 @@ public class Main {
                 new BigDecimal("6500.00")
         );
 
-        System.out.println("Создан валидный клиент: " + client.getLastName() + " " + client.getFirstName());
-        System.out.println("Постоянный клиент: " + client.isRegularClient() + ", скидка: " + client.getDiscountPercent() + "%");
+        Client clientFromString = new Client(
+                "2;Петрова;Анна;Сергеевна;1998-11-20;+79187654321;petrova@example.com;г. Краснодар, ул. Ставропольская, д. 45;3200.50"
+        );
 
-        try {
-            new Client(
-                    -1,
-                    "Иванов",
-                    "Иван",
-                    "Иванович",
-                    LocalDate.of(1995, 5, 15),
-                    "12345",
-                    "invalid-email",
-                    "г. Краснодар",
-                    new BigDecimal("-100")
-            );
-        } catch (IllegalArgumentException e) {
-            System.out.println("Ошибка валидации перехвачена: " + e.getMessage());
-        }
+        Client clientFromJson = new Client(
+                "{\"id\": 3, \"lastName\": \"Сидоров\", \"firstName\": \"Алексей\", \"patronymic\": \"Петрович\", " +
+                "\"birthDate\": \"1990-03-10\", \"phone\": \"+79281112233\", \"email\": \"sidorov@example.com\", " +
+                "\"address\": \"г. Москва, ул. Тверская, д. 7\", \"totalSpent\": 12450.00}"
+        );
+
+        Client clientFromMap = new Client(Map.of(
+                "id", "4",
+                "lastName", "Кузнецова",
+                "firstName", "Мария",
+                "birthDate", "2001-07-04",
+                "phone", "+79054445566",
+                "email", "kuznetsova@example.com",
+                "address", "г. Санкт-Петербург, Невский пр., д. 20"
+        ));
+
+        System.out.println("Из обычного конструктора: " + client1.getLastName() + " (скидка " + client1.getDiscountPercent() + "%)");
+        System.out.println("Из строки с ';': " + clientFromString.getLastName() + " (скидка " + clientFromString.getDiscountPercent() + "%)");
+        System.out.println("Из JSON: " + clientFromJson.getLastName() + " (скидка " + clientFromJson.getDiscountPercent() + "%)");
+        System.out.println("Из Map: " + clientFromMap.getLastName() + " (скидка " + clientFromMap.getDiscountPercent() + "%)");
     }
 }
