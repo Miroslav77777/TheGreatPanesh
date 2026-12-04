@@ -1,49 +1,83 @@
-<mxGraphModel adaptiveColors="auto" dx="1400" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1100" math="0" shadow="0">
-  <root>
-    <mxCell id="0"/>
-    <mxCell id="1" parent="0"/>
+<mxfile host="app.diagrams.net" modified="2026-12-04T22:20:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+  <diagram id="uml-class-diagram" name="UML Class Diagram">
+    <mxGraphModel dx="1320" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="1480" background="#ffffff" math="0" shadow="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
 
-    <mxCell id="cls_client_short" value="ClientShort" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
-      <mxGeometry x="60" y="40" width="460" height="450" as="geometry"/>
-    </mxCell>
-    <mxCell id="cs_fields" value="- &lt;u&gt;MIN_NAME_LENGTH : int = 2&lt;/u&gt;&lt;br&gt;- &lt;u&gt;MAX_NAME_LENGTH : int = 50&lt;/u&gt;&lt;br&gt;- &lt;u&gt;NAME_PATTERN : Pattern&lt;/u&gt;&lt;br&gt;- &lt;u&gt;PHONE_PATTERN : Pattern&lt;/u&gt;&lt;br&gt;- id : UUID&lt;br&gt;- lastName : String&lt;br&gt;- firstName : String&lt;br&gt;- patronymic : String&lt;br&gt;- phone : String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;" vertex="1" parent="cls_client_short">
-      <mxGeometry y="30" width="460" height="145" as="geometry"/>
-    </mxCell>
-    <mxCell id="cs_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6c8ebf;" vertex="1" parent="cls_client_short">
-      <mxGeometry y="175" width="460" height="8" as="geometry"/>
-    </mxCell>
-    <mxCell id="cs_methods" value="+ ClientShort(id : UUID, lastName : String, firstName : String, patronymic : String, phone : String)&lt;br&gt;+ ClientShort(client : Client)&lt;br&gt;# &lt;u&gt;requireValid(isValid : boolean, errorMessage : String) : void&lt;/u&gt;&lt;br&gt;# &lt;u&gt;matchesPattern(value : String, pattern : Pattern) : boolean&lt;/u&gt;&lt;br&gt;- &lt;u&gt;isValidNamePart(value : String, required : boolean) : boolean&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;validateId(id : UUID) : boolean&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;validateId(rawId : String) : boolean&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;validateLastName(lastName : String) : boolean&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;validateFirstName(firstName : String) : boolean&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;validatePatronymic(patronymic : String) : boolean&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;validatePhone(phone : String) : boolean&lt;/u&gt;&lt;br&gt;+ getId() : UUID / + setId(id : UUID) : void&lt;br&gt;+ getLastName() : String / + setLastName(lastName : String) : void&lt;br&gt;+ getFirstName() : String / + setFirstName(firstName : String) : void&lt;br&gt;+ getPatronymic() : String / + setPatronymic(patronymic : String) : void&lt;br&gt;+ getPhone() : String / + setPhone(phone : String) : void&lt;br&gt;+ getFullName() : String&lt;br&gt;+ getShortFullName() : String&lt;br&gt;+ toShortString() : String&lt;br&gt;+ toString() : String&lt;br&gt;+ equals(o : Object) : boolean&lt;br&gt;+ hashCode() : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;" vertex="1" parent="cls_client_short">
-      <mxGeometry y="183" width="460" height="267" as="geometry"/>
-    </mxCell>
+        <mxCell id="title_banner" value="&lt;b style=&quot;font-size:16px;color:#0f172a;&quot;&gt;TheGreatPanesh — UML-диаграмма классов&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#475569;&quot;&gt;Лабораторная работа №1 • Вариант 26: Интернет-магазин • Пакет com.onlinestore.model&lt;/span&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1.5;align=center;verticalAlign=middle;shadow=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="50" y="24" width="1020" height="60" as="geometry"/>
+        </mxCell>
 
-    <mxCell id="cls_client" value="Client" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
-      <mxGeometry x="60" y="550" width="540" height="480" as="geometry"/>
-    </mxCell>
-    <mxCell id="c_fields" value="+ &lt;u&gt;REGULAR_CLIENT_THRESHOLD : BigDecimal = 5000.00&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;REGULAR_DISCOUNT_PERCENT : BigDecimal = 2.0&lt;/u&gt;&lt;br&gt;- &lt;u&gt;EMAIL_PATTERN : Pattern&lt;/u&gt;&lt;br&gt;- &lt;u&gt;JSON_ENTRY_PATTERN : Pattern&lt;/u&gt;&lt;br&gt;- birthDate : LocalDate&lt;br&gt;- email : String&lt;br&gt;- address : String&lt;br&gt;- totalSpent : BigDecimal" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;" vertex="1" parent="cls_client">
-      <mxGeometry y="30" width="540" height="130" as="geometry"/>
-    </mxCell>
-    <mxCell id="c_sep" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;" vertex="1" parent="cls_client">
-      <mxGeometry y="160" width="540" height="8" as="geometry"/>
-    </mxCell>
-    <mxCell id="c_methods" value="+ Client(id, lastName, firstName, patronymic, birthDate, phone, email, address, totalSpent)&lt;br&gt;+ Client(id, lastName, firstName, patronymic, birthDate, phone, email, address)&lt;br&gt;+ Client(fields : Map&amp;lt;String, String&amp;gt;)&lt;br&gt;+ Client(rawData : String)&lt;br&gt;+ Client(delimitedData : String, delimiter : String)&lt;br&gt;- &lt;u&gt;parseRawString(rawData : String) : Map&amp;lt;String, String&amp;gt;&lt;/u&gt;&lt;br&gt;- &lt;u&gt;parseJson(json : String) : Map&amp;lt;String, String&amp;gt;&lt;/u&gt;&lt;br&gt;- &lt;u&gt;parseDelimited(delimitedData : String, delimiter : String) : Map&amp;lt;String, String&amp;gt;&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;validateBirthDate(birthDate : LocalDate) : boolean&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;validateEmail(email : String) : boolean&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;validateAddress(address : String) : boolean&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;validateTotalSpent(totalSpent : BigDecimal) : boolean&lt;/u&gt;&lt;br&gt;+ getBirthDate() : LocalDate / + setBirthDate(birthDate : LocalDate) : void&lt;br&gt;+ getEmail() : String / + setEmail(email : String) : void&lt;br&gt;+ getAddress() : String / + setAddress(address : String) : void&lt;br&gt;+ getTotalSpent() : BigDecimal / + setTotalSpent(totalSpent : BigDecimal) : void&lt;br&gt;+ isRegularClient() : boolean&lt;br&gt;+ getDiscountPercent() : BigDecimal&lt;br&gt;+ toString() : String&lt;br&gt;+ equals(o : Object) : boolean&lt;br&gt;+ hashCode() : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;" vertex="1" parent="cls_client">
-      <mxGeometry y="168" width="540" height="312" as="geometry"/>
-    </mxCell>
+        <mxCell id="cls_object" value="&lt;span style=&quot;font-size:10px;font-weight:normal;color:#475569;&quot;&gt;&amp;laquo;root class&amp;raquo;&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:13px;&quot;&gt;java.lang.Object&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#e2e8f0;strokeColor=#64748b;fontColor=#0f172a;strokeWidth=1.6;html=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="170" y="110" width="360" height="114" as="geometry"/>
+        </mxCell>
+        <mxCell id="obj_methods" value="+ toString() : String&lt;br&gt;+ equals(o : Object) : boolean&lt;br&gt;+ hashCode() : int&lt;br&gt;+ getClass() : Class&amp;lt;?&amp;gt;" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#334155;fontFamily=Helvetica;rounded=1;arcSize=6;" vertex="1" parent="cls_object">
+          <mxGeometry y="40" width="360" height="74" as="geometry"/>
+        </mxCell>
 
-    <mxCell id="cls_main" value="Main" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1">
-      <mxGeometry x="690" y="340" width="240" height="80" as="geometry"/>
-    </mxCell>
-    <mxCell id="m_methods" value="+ &lt;u&gt;main(args : String[]) : void&lt;/u&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;" vertex="1" parent="cls_main">
-      <mxGeometry y="30" width="240" height="50" as="geometry"/>
-    </mxCell>
+        <mxCell id="cls_client_short" value="&lt;span style=&quot;font-size:10px;font-weight:normal;color:#dbeafe;&quot;&gt;&amp;laquo;base entity&amp;raquo;&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;&quot;&gt;ClientShort&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=4;fillColor=#1e40af;strokeColor=#1e3a8a;fontColor=#ffffff;strokeWidth=1.8;html=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="50" y="274" width="600" height="534" as="geometry"/>
+        </mxCell>
+        <mxCell id="cs_fields" value="&lt;span style=&quot;color:#64748b;font-size:10px;&quot;&gt;&lt;i&gt;Константы и поля:&lt;/i&gt;&lt;/span&gt;&lt;br&gt;- &lt;u&gt;MIN_NAME_LENGTH : int = 2&lt;/u&gt;&lt;br&gt;- &lt;u&gt;MAX_NAME_LENGTH : int = 50&lt;/u&gt;&lt;br&gt;- &lt;u&gt;NAME_PATTERN : Pattern&lt;/u&gt;&lt;br&gt;- &lt;u&gt;PHONE_PATTERN : Pattern&lt;/u&gt;&lt;br&gt;- id : UUID&lt;br&gt;- lastName : String&lt;br&gt;- firstName : String&lt;br&gt;- patronymic : String&lt;br&gt;- phone : String" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#0f172a;fontFamily=Helvetica;" vertex="1" parent="cls_client_short">
+          <mxGeometry y="44" width="600" height="162" as="geometry"/>
+        </mxCell>
+        <mxCell id="cs_sep" value="" style="line;strokeWidth=1;fillColor=#ffffff;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#bfdbfe;" vertex="1" parent="cls_client_short">
+          <mxGeometry y="206" width="600" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="cs_methods" value="&lt;span style=&quot;color:#64748b;font-size:10px;&quot;&gt;&lt;i&gt;Конструкторы:&lt;/i&gt;&lt;/span&gt;&lt;br&gt;+ ClientShort(id : UUID, lastName : String, firstName : String, patronymic : String, phone : String)&lt;br&gt;+ ClientShort(client : Client)&lt;br&gt;&lt;span style=&quot;color:#64748b;font-size:10px;&quot;&gt;&lt;i&gt;Статические валидаторы:&lt;/i&gt;&lt;/span&gt;&lt;br&gt;# &lt;u&gt;requireValid(isValid : boolean, errorMessage : String) : void&lt;/u&gt;&lt;br&gt;# &lt;u&gt;matchesPattern(value : String, pattern : Pattern) : boolean&lt;/u&gt;&lt;br&gt;- &lt;u&gt;isValidNamePart(value : String, required : boolean) : boolean&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;validateId(id : UUID) : boolean&lt;/u&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;+ &lt;u&gt;validateId(rawId : String) : boolean&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;validateLastName(lastName : String) : boolean&lt;/u&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;+ &lt;u&gt;validateFirstName(firstName : String) : boolean&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;validatePatronymic(patronymic : String) : boolean&lt;/u&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;+ &lt;u&gt;validatePhone(phone : String) : boolean&lt;/u&gt;&lt;br&gt;&lt;span style=&quot;color:#64748b;font-size:10px;&quot;&gt;&lt;i&gt;Геттеры, сеттеры и методы объекта:&lt;/i&gt;&lt;/span&gt;&lt;br&gt;+ getId() : UUID&amp;nbsp;&amp;nbsp;/&amp;nbsp;&amp;nbsp;+ setId(id : UUID) : void&lt;br&gt;+ getLastName() : String&amp;nbsp;&amp;nbsp;/&amp;nbsp;&amp;nbsp;+ setLastName(lastName : String) : void&lt;br&gt;+ getFirstName() : String&amp;nbsp;&amp;nbsp;/&amp;nbsp;&amp;nbsp;+ setFirstName(firstName : String) : void&lt;br&gt;+ getPatronymic() : String&amp;nbsp;&amp;nbsp;/&amp;nbsp;&amp;nbsp;+ setPatronymic(patronymic : String) : void&lt;br&gt;+ getPhone() : String&amp;nbsp;&amp;nbsp;/&amp;nbsp;&amp;nbsp;+ setPhone(phone : String) : void&lt;br&gt;+ getFullName() : String&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;+ getShortFullName() : String&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;+ toShortString() : String&lt;br&gt;+ toString() : String&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;+ equals(o : Object) : boolean&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;+ hashCode() : int" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=6;spacingBottom=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#0f172a;fontFamily=Helvetica;rounded=1;arcSize=4;" vertex="1" parent="cls_client_short">
+          <mxGeometry y="210" width="600" height="324" as="geometry"/>
+        </mxCell>
 
-    <mxCell id="edge_extends" value="extends" style="endArrow=block;endSize=14;endFill=0;html=1;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="cls_client" target="cls_client_short">
-      <mxGeometry relative="1" as="geometry"/>
-    </mxCell>
-    <mxCell id="edge_main_client" value="&amp;laquo;uses&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeWidth=1.2;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="cls_main" target="cls_client">
-      <mxGeometry relative="1" as="geometry"/>
-    </mxCell>
-    <mxCell id="edge_main_short" value="&amp;laquo;uses&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;html=1;strokeWidth=1.2;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="cls_main" target="cls_client_short">
-      <mxGeometry relative="1" as="geometry"/>
-    </mxCell>
-  </root>
-</mxGraphModel>
+        <mxCell id="cls_client" value="&lt;span style=&quot;font-size:10px;font-weight:normal;color:#d1fae5;&quot;&gt;&amp;laquo;entity&amp;raquo;&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;&quot;&gt;Client&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=4;fillColor=#047857;strokeColor=#065f46;fontColor=#ffffff;strokeWidth=1.8;html=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="50" y="868" width="600" height="552" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_fields" value="&lt;span style=&quot;color:#64748b;font-size:10px;&quot;&gt;&lt;i&gt;Константы и поля:&lt;/i&gt;&lt;/span&gt;&lt;br&gt;+ &lt;u&gt;REGULAR_CLIENT_THRESHOLD : BigDecimal = 5000.00&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;REGULAR_DISCOUNT_PERCENT : BigDecimal = 2.0&lt;/u&gt;&lt;br&gt;- &lt;u&gt;EMAIL_PATTERN : Pattern&lt;/u&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;- &lt;u&gt;JSON_ENTRY_PATTERN : Pattern&lt;/u&gt;&lt;br&gt;- birthDate : LocalDate&lt;br&gt;- email : String&lt;br&gt;- address : String&lt;br&gt;- totalSpent : BigDecimal" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#0f172a;fontFamily=Helvetica;" vertex="1" parent="cls_client">
+          <mxGeometry y="44" width="600" height="134" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_sep" value="" style="line;strokeWidth=1;fillColor=#ffffff;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#a7f3d0;" vertex="1" parent="cls_client">
+          <mxGeometry y="178" width="600" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_methods" value="&lt;span style=&quot;color:#64748b;font-size:10px;&quot;&gt;&lt;i&gt;Перегруженные конструкторы:&lt;/i&gt;&lt;/span&gt;&lt;br&gt;+ Client(id, lastName, firstName, patronymic, birthDate, phone, email, address, totalSpent)&lt;br&gt;+ Client(id, lastName, firstName, patronymic, birthDate, phone, email, address)&lt;br&gt;+ Client(fields : Map&amp;lt;String, String&amp;gt;)&lt;br&gt;+ Client(rawData : String)&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;+ Client(delimitedData : String, delimiter : String)&lt;br&gt;&lt;span style=&quot;color:#64748b;font-size:10px;&quot;&gt;&lt;i&gt;Парсеры и статические валидаторы:&lt;/i&gt;&lt;/span&gt;&lt;br&gt;- &lt;u&gt;parseRawString(rawData : String) : Map&amp;lt;String, String&amp;gt;&lt;/u&gt;&lt;br&gt;- &lt;u&gt;parseJson(json : String) : Map&amp;lt;String, String&amp;gt;&lt;/u&gt;&lt;br&gt;- &lt;u&gt;parseDelimited(delimitedData : String, delimiter : String) : Map&amp;lt;String, String&amp;gt;&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;validateBirthDate(birthDate : LocalDate) : boolean&lt;/u&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;+ &lt;u&gt;validateEmail(email : String) : boolean&lt;/u&gt;&lt;br&gt;+ &lt;u&gt;validateAddress(address : String) : boolean&lt;/u&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;+ &lt;u&gt;validateTotalSpent(totalSpent : BigDecimal) : boolean&lt;/u&gt;&lt;br&gt;&lt;span style=&quot;color:#64748b;font-size:10px;&quot;&gt;&lt;i&gt;Геттеры, сеттеры и бизнес-методы:&lt;/i&gt;&lt;/span&gt;&lt;br&gt;+ getBirthDate() : LocalDate&amp;nbsp;&amp;nbsp;/&amp;nbsp;&amp;nbsp;+ setBirthDate(birthDate : LocalDate) : void&lt;br&gt;+ getEmail() : String&amp;nbsp;&amp;nbsp;/&amp;nbsp;&amp;nbsp;+ setEmail(email : String) : void&lt;br&gt;+ getAddress() : String&amp;nbsp;&amp;nbsp;/&amp;nbsp;&amp;nbsp;+ setAddress(address : String) : void&lt;br&gt;+ getTotalSpent() : BigDecimal&amp;nbsp;&amp;nbsp;/&amp;nbsp;&amp;nbsp;+ setTotalSpent(totalSpent : BigDecimal) : void&lt;br&gt;+ isRegularClient() : boolean&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;+ getDiscountPercent() : BigDecimal&lt;br&gt;&lt;span style=&quot;color:#64748b;font-size:10px;&quot;&gt;&lt;i&gt;Переопределённые методы (@Override):&lt;/i&gt;&lt;/span&gt;&lt;br&gt;+ toString() : String&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;+ equals(o : Object) : boolean&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;+ hashCode() : int" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=6;spacingBottom=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#0f172a;fontFamily=Helvetica;rounded=1;arcSize=4;" vertex="1" parent="cls_client">
+          <mxGeometry y="182" width="600" height="370" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="cls_main" value="&lt;span style=&quot;font-size:10px;font-weight:normal;color:#fef3c7;&quot;&gt;&amp;laquo;entry point&amp;raquo;&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;&quot;&gt;Main&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=44;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=1;arcSize=6;fillColor=#b45309;strokeColor=#92400e;fontColor=#ffffff;strokeWidth=1.8;html=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="740" y="480" width="330" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_methods" value="+ &lt;u&gt;main(args : String[]) : void&lt;/u&gt;" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=12;spacingTop=6;spacingBottom=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;fontSize=11;fontColor=#0f172a;fontFamily=Helvetica;rounded=1;arcSize=6;" vertex="1" parent="cls_main">
+          <mxGeometry y="44" width="330" height="52" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="legend_box" value="&lt;b style=&quot;font-size:12px;color:#0f172a;&quot;&gt;Легенда UML&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #cbd5e1;margin:6px 0;&quot;&gt;&lt;b&gt;+&lt;/b&gt;&amp;nbsp; public &amp;nbsp;&amp;nbsp;&lt;b&gt;#&lt;/b&gt;&amp;nbsp; protected &amp;nbsp;&amp;nbsp;&lt;b&gt;-&lt;/b&gt;&amp;nbsp; private&lt;br&gt;&lt;u&gt;Подчёркнуто&lt;/u&gt; — статический член (&lt;code&gt;static&lt;/code&gt;)&lt;br&gt;&lt;b&gt;───▷&lt;/b&gt;&amp;nbsp; Наследование (&lt;code&gt;extends&lt;/code&gt;)&lt;br&gt;&lt;b&gt;- - - &amp;gt;&lt;/b&gt;&amp;nbsp; Зависимость (&lt;code&gt;&amp;laquo;uses&amp;raquo;&lt;/code&gt;)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1.4;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fontSize=11;fontColor=#334155;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="640" width="330" height="145" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="domain_note" value="&lt;b style=&quot;font-size:12px;color:#065f46;&quot;&gt;Инварианты предметной области&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #a7f3d0;margin:6px 0;&quot;&gt;• &lt;b&gt;id&lt;/b&gt; — валидный &lt;code&gt;UUID&lt;/code&gt; (не null)&lt;br&gt;• &lt;b&gt;phone&lt;/b&gt; — формат &lt;code&gt;+7XXXXXXXXXX&lt;/code&gt;&lt;br&gt;• &lt;b&gt;totalSpent &amp;gt; 5000 руб.&lt;/b&gt; → постоянный клиент, скидка &lt;b&gt;2%&lt;/b&gt;&lt;br&gt;• Общие поля и валидаторы вынесены в &lt;b&gt;ClientShort&lt;/b&gt; (нет дублирования кода)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#6ee7b7;strokeWidth=1.4;align=left;verticalAlign=top;spacingLeft=14;spacingRight=14;spacingTop=10;spacingBottom=10;fontSize=11;fontColor=#064e3b;fontFamily=Helvetica;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="868" width="330" height="150" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge_short_object" value="extends" style="endArrow=block;endSize=14;endFill=0;html=1;strokeWidth=1.8;strokeColor=#475569;fontColor=#475569;fontSize=11;fontStyle=2;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_client_short" target="cls_object">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge_client_short" value="extends" style="endArrow=block;endSize=14;endFill=0;html=1;strokeWidth=2;strokeColor=#1e3a8a;fontColor=#1e3a8a;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_client" target="cls_client_short">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge_main_short" value="&amp;laquo;uses&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;dashPattern=6 4;html=1;strokeWidth=1.5;strokeColor=#b45309;fontColor=#92400e;fontSize=11;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.47;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_main" target="cls_client_short">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge_main_client" value="&amp;laquo;uses&amp;raquo;" style="endArrow=open;endSize=10;dashed=1;dashPattern=6 4;html=1;strokeWidth=1.5;strokeColor=#b45309;fontColor=#92400e;fontSize=11;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_main" target="cls_client">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="576"/>
+              <mxPoint x="700" y="1006"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
