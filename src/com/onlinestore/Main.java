@@ -4,7 +4,6 @@ import com.onlinestore.model.Client;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.Map;
 
 public class Main {
     public static void main(String[] args) {
@@ -20,29 +19,27 @@ public class Main {
                 new BigDecimal("6500.00")
         );
 
-        Client clientFromString = new Client(
+        Client client1Copy = new Client(
+                "{\"id\": 1, \"lastName\": \"Иванов\", \"firstName\": \"Иван\", \"patronymic\": \"Иванович\", " +
+                "\"birthDate\": \"1995-05-15\", \"phone\": \"+79991234567\", \"email\": \"ivanov@example.com\", " +
+                "\"address\": \"г. Краснодар, ул. Красная, д. 10\", \"totalSpent\": 6500}"
+        );
+
+        Client client2 = new Client(
                 "2;Петрова;Анна;Сергеевна;1998-11-20;+79187654321;petrova@example.com;г. Краснодар, ул. Ставропольская, д. 45;3200.50"
         );
 
-        Client clientFromJson = new Client(
-                "{\"id\": 3, \"lastName\": \"Сидоров\", \"firstName\": \"Алексей\", \"patronymic\": \"Петрович\", " +
-                "\"birthDate\": \"1990-03-10\", \"phone\": \"+79281112233\", \"email\": \"sidorov@example.com\", " +
-                "\"address\": \"г. Москва, ул. Тверская, д. 7\", \"totalSpent\": 12450.00}"
-        );
+        System.out.println("=== Полная версия ===");
+        System.out.println(client1);
+        System.out.println(client2);
 
-        Client clientFromMap = new Client(Map.of(
-                "id", "4",
-                "lastName", "Кузнецова",
-                "firstName", "Мария",
-                "birthDate", "2001-07-04",
-                "phone", "+79054445566",
-                "email", "kuznetsova@example.com",
-                "address", "г. Санкт-Петербург, Невский пр., д. 20"
-        ));
+        System.out.println("\n=== Краткая версия ===");
+        System.out.println(client1.toShortString());
+        System.out.println(client2.toShortString());
 
-        System.out.println("Из обычного конструктора: " + client1.getLastName() + " (скидка " + client1.getDiscountPercent() + "%)");
-        System.out.println("Из строки с ';': " + clientFromString.getLastName() + " (скидка " + clientFromString.getDiscountPercent() + "%)");
-        System.out.println("Из JSON: " + clientFromJson.getLastName() + " (скидка " + clientFromJson.getDiscountPercent() + "%)");
-        System.out.println("Из Map: " + clientFromMap.getLastName() + " (скидка " + clientFromMap.getDiscountPercent() + "%)");
+        System.out.println("\n=== Сравнение на равенство ===");
+        System.out.println("client1.equals(client1Copy): " + client1.equals(client1Copy));
+        System.out.println("client1.hashCode() == client1Copy.hashCode(): " + (client1.hashCode() == client1Copy.hashCode()));
+        System.out.println("client1.equals(client2): " + client1.equals(client2));
     }
 }

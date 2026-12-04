@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -341,5 +342,67 @@ public class Client {
 
     public BigDecimal getDiscountPercent() {
         return isRegularClient() ? REGULAR_DISCOUNT_PERCENT : BigDecimal.ZERO;
+    }
+
+    public String getShortFullName() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(lastName).append(' ').append(firstName.charAt(0)).append('.');
+        if (!patronymic.isEmpty()) {
+            sb.append(' ').append(patronymic.charAt(0)).append('.');
+        }
+        return sb.toString();
+    }
+
+    public String toShortString() {
+        return String.format("Client[#%d] %s | Тел: %s", id, getShortFullName(), phone);
+    }
+
+    @Override
+    public String toString() {
+        String fullName = patronymic.isEmpty()
+                ? lastName + " " + firstName
+                : lastName + " " + firstName + " " + patronymic;
+        String status = isRegularClient()
+                ? String.format("Постоянный (скидка %s%%)", getDiscountPercent())
+                : "Обычный (скидка 0%)";
+        return String.format(
+                "Client{id=%d, fullName='%s', birthDate=%s, phone='%s', email='%s', address='%s', totalSpent=%s руб., status='%s'}",
+                id, fullName, birthDate, phone, email, address, totalSpent, status
+        );
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Client other = (Client) o;
+        return id == other.id
+                && Objects.equals(lastName, other.lastName)
+                && Objects.equals(firstName, other.firstName)
+                && Objects.equals(patronymic, other.patronymic)
+                && Objects.equals(birthDate, other.birthDate)
+                && Objects.equals(phone, other.phone)
+                && Objects.equals(email, other.email)
+                && Objects.equals(address, other.address)
+                && totalSpent.compareTo(other.totalSpent) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                id,
+                lastName,
+                firstName,
+                patronymic,
+                birthDate,
+                phone,
+                email,
+                address,
+                totalSpent.stripTrailingZeros()
+        );
     }
 }
