@@ -104,3 +104,105 @@ erDiagram
 | `email` | `String` | Адрес электронной почты |
 | `address` | `String` | Адрес доставки / проживания |
 | `totalSpent` | `BigDecimal` | Накопленная сумма покупок (при > 5000 руб. — постоянный клиент со скидкой 2%) |
+
+---
+
+## 3. Диаграмма классов (UML)
+
+> Редактируемая версия в формате draw.io: [diagrams/class-diagram.drawio](diagrams/class-diagram.drawio)
+
+```mermaid
+classDiagram
+    class ClientShort {
+        -int MIN_NAME_LENGTH$
+        -int MAX_NAME_LENGTH$
+        -Pattern NAME_PATTERN$
+        -Pattern PHONE_PATTERN$
+        -int id
+        -String lastName
+        -String firstName
+        -String patronymic
+        -String phone
+        +ClientShort(int id, String lastName, String firstName, String patronymic, String phone)
+        +ClientShort(Client client)
+        #requireValid(boolean isValid, String errorMessage)$ void
+        #matchesPattern(String value, Pattern pattern)$ boolean
+        -isValidNamePart(String value, boolean required)$ boolean
+        +validateId(int id)$ boolean
+        +validateLastName(String lastName)$ boolean
+        +validateFirstName(String firstName)$ boolean
+        +validatePatronymic(String patronymic)$ boolean
+        +validatePhone(String phone)$ boolean
+        +getId() int
+        +setId(int id) void
+        +getLastName() String
+        +setLastName(String lastName) void
+        +getFirstName() String
+        +setFirstName(String firstName) void
+        +getPatronymic() String
+        +setPatronymic(String patronymic) void
+        +getPhone() String
+        +setPhone(String phone) void
+        +getFullName() String
+        +getShortFullName() String
+        +toShortString() String
+        +toString() String
+        +equals(Object o) boolean
+        +hashCode() int
+    }
+
+    class Client {
+        +BigDecimal REGULAR_CLIENT_THRESHOLD$
+        +BigDecimal REGULAR_DISCOUNT_PERCENT$
+        -Pattern EMAIL_PATTERN$
+        -Pattern JSON_ENTRY_PATTERN$
+        -LocalDate birthDate
+        -String email
+        -String address
+        -BigDecimal totalSpent
+        +Client(int id, String lastName, String firstName, String patronymic, LocalDate birthDate, String phone, String email, String address, BigDecimal totalSpent)
+        +Client(int id, String lastName, String firstName, String patronymic, LocalDate birthDate, String phone, String email, String address)
+        +Client(Map~String, String~ fields)
+        +Client(String rawData)
+        +Client(String delimitedData, String delimiter)
+        -parseRawString(String rawData)$ Map~String, String~
+        -parseJson(String json)$ Map~String, String~
+        -parseDelimited(String delimitedData, String delimiter)$ Map~String, String~
+        +validateBirthDate(LocalDate birthDate)$ boolean
+        +validateEmail(String email)$ boolean
+        +validateAddress(String address)$ boolean
+        +validateTotalSpent(BigDecimal totalSpent)$ boolean
+        +getBirthDate() LocalDate
+        +setBirthDate(LocalDate birthDate) void
+        +getEmail() String
+        +setEmail(String email) void
+        +getAddress() String
+        +setAddress(String address) void
+        +getTotalSpent() BigDecimal
+        +setTotalSpent(BigDecimal totalSpent) void
+        +isRegularClient() boolean
+        +getDiscountPercent() BigDecimal
+        +toString() String
+        +equals(Object o) boolean
+        +hashCode() int
+    }
+
+    class Main {
+        +main(String[] args)$ void
+    }
+
+    ClientShort <|-- Client : extends
+    Main ..> Client : uses
+    Main ..> ClientShort : uses
+```
+
+---
+
+## 4. Сборка и запуск
+
+```bash
+javac -d out src/com/onlinestore/model/ClientShort.java src/com/onlinestore/model/Client.java src/com/onlinestore/Main.java
+java -cp out com.onlinestore.Main
+```
+
+Ответы на теоретические вопросы находятся в файле [THEORY.md](THEORY.md).
