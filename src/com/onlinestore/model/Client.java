@@ -12,32 +12,23 @@ import java.util.regex.Pattern;
 
 /**
  * Полный класс сущности «Клиент» интернет-магазина.
- * Поддерживает инкапсуляцию, валидацию и перегруженные конструкторы (строка, JSON, Map).
+ * Наследуется от {@link ClientShort}, расширяя его анкетными и финансовыми данными без дублирования кода.
  */
-public class Client {
+public class Client extends ClientShort {
     public static final BigDecimal REGULAR_CLIENT_THRESHOLD = new BigDecimal("5000.00");
     public static final BigDecimal REGULAR_DISCOUNT_PERCENT = new BigDecimal("2.0");
 
-    private static final int MIN_NAME_LENGTH = 2;
-    private static final int MAX_NAME_LENGTH = 50;
     private static final int MIN_ADDRESS_LENGTH = 5;
     private static final int MAX_ADDRESS_LENGTH = 200;
     private static final int MIN_CLIENT_AGE_YEARS = 14;
     private static final int MAX_CLIENT_AGE_YEARS = 120;
 
-    private static final Pattern NAME_PATTERN = Pattern.compile("^[А-ЯЁA-Z][а-яёa-z]+(-[А-ЯЁA-Z][а-яёa-z]+)?$");
-    private static final Pattern PHONE_PATTERN = Pattern.compile("^\\+7\\d{10}$");
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
     private static final Pattern JSON_ENTRY_PATTERN = Pattern.compile(
             "\"([^\"]+)\"\\s*:\\s*(?:\"((?:[^\"\\\\]|\\\\.)*)\"|([^,}\\s]+))"
     );
 
-    private int id;
-    private String lastName;
-    private String firstName;
-    private String patronymic;
     private LocalDate birthDate;
-    private String phone;
     private String email;
     private String address;
     private BigDecimal totalSpent;
@@ -53,12 +44,8 @@ public class Client {
             String address,
             BigDecimal totalSpent
     ) {
-        setId(id);
-        setLastName(lastName);
-        setFirstName(firstName);
-        setPatronymic(patronymic);
+        super(id, lastName, firstName, patronymic, phone);
         setBirthDate(birthDate);
-        setPhone(phone);
         setEmail(email);
         setAddress(address);
         setTotalSpent(totalSpent);
@@ -190,42 +177,6 @@ public class Client {
         }
     }
 
-    private static void requireValid(boolean isValid, String errorMessage) {
-        if (!isValid) {
-            throw new IllegalArgumentException(errorMessage);
-        }
-    }
-
-    private static boolean matchesPattern(String value, Pattern pattern) {
-        return value != null && !value.isBlank() && pattern.matcher(value.trim()).matches();
-    }
-
-    private static boolean isValidNamePart(String value, boolean required) {
-        if (value == null || value.isBlank()) {
-            return !required;
-        }
-        String trimmed = value.trim();
-        return trimmed.length() >= MIN_NAME_LENGTH
-                && trimmed.length() <= MAX_NAME_LENGTH
-                && NAME_PATTERN.matcher(trimmed).matches();
-    }
-
-    public static boolean validateId(int id) {
-        return id > 0;
-    }
-
-    public static boolean validateLastName(String lastName) {
-        return isValidNamePart(lastName, true);
-    }
-
-    public static boolean validateFirstName(String firstName) {
-        return isValidNamePart(firstName, true);
-    }
-
-    public static boolean validatePatronymic(String patronymic) {
-        return isValidNamePart(patronymic, false);
-    }
-
     public static boolean validateBirthDate(LocalDate birthDate) {
         if (birthDate == null) {
             return false;
@@ -233,10 +184,6 @@ public class Client {
         LocalDate today = LocalDate.now();
         return !birthDate.isAfter(today.minusYears(MIN_CLIENT_AGE_YEARS))
                 && !birthDate.isBefore(today.minusYears(MAX_CLIENT_AGE_YEARS));
-    }
-
-    public static boolean validatePhone(String phone) {
-        return matchesPattern(phone, PHONE_PATTERN);
     }
 
     public static boolean validateEmail(String email) {
@@ -255,42 +202,6 @@ public class Client {
         return totalSpent != null && totalSpent.compareTo(BigDecimal.ZERO) >= 0;
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        requireValid(validateId(id), "Идентификатор клиента должен быть положительным числом.");
-        this.id = id;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        requireValid(validateLastName(lastName), "Некорректная фамилия: " + lastName);
-        this.lastName = lastName.trim();
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        requireValid(validateFirstName(firstName), "Некорректное имя: " + firstName);
-        this.firstName = firstName.trim();
-    }
-
-    public String getPatronymic() {
-        return patronymic;
-    }
-
-    public void setPatronymic(String patronymic) {
-        requireValid(validatePatronymic(patronymic), "Некорректное отчество: " + patronymic);
-        this.patronymic = (patronymic == null || patronymic.isBlank()) ? "" : patronymic.trim();
-    }
-
     public LocalDate getBirthDate() {
         return birthDate;
     }
@@ -298,15 +209,6 @@ public class Client {
     public void setBirthDate(LocalDate birthDate) {
         requireValid(validateBirthDate(birthDate), "Некорректная дата рождения: " + birthDate);
         this.birthDate = birthDate;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        requireValid(validatePhone(phone), "Некорректный номер телефона (ожидается +7XXXXXXXXXX): " + phone);
-        this.phone = phone.trim();
     }
 
     public String getEmail() {
@@ -344,30 +246,14 @@ public class Client {
         return isRegularClient() ? REGULAR_DISCOUNT_PERCENT : BigDecimal.ZERO;
     }
 
-    public String getShortFullName() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(lastName).append(' ').append(firstName.charAt(0)).append('.');
-        if (!patronymic.isEmpty()) {
-            sb.append(' ').append(patronymic.charAt(0)).append('.');
-        }
-        return sb.toString();
-    }
-
-    public String toShortString() {
-        return String.format("Client[#%d] %s | Тел: %s", id, getShortFullName(), phone);
-    }
-
     @Override
     public String toString() {
-        String fullName = patronymic.isEmpty()
-                ? lastName + " " + firstName
-                : lastName + " " + firstName + " " + patronymic;
         String status = isRegularClient()
                 ? String.format("Постоянный (скидка %s%%)", getDiscountPercent())
                 : "Обычный (скидка 0%)";
         return String.format(
                 "Client{id=%d, fullName='%s', birthDate=%s, phone='%s', email='%s', address='%s', totalSpent=%s руб., status='%s'}",
-                id, fullName, birthDate, phone, email, address, totalSpent, status
+                getId(), getFullName(), birthDate, getPhone(), email, address, totalSpent, status
         );
     }
 
@@ -379,13 +265,11 @@ public class Client {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
+        if (!super.equals(o)) {
+            return false;
+        }
         Client other = (Client) o;
-        return id == other.id
-                && Objects.equals(lastName, other.lastName)
-                && Objects.equals(firstName, other.firstName)
-                && Objects.equals(patronymic, other.patronymic)
-                && Objects.equals(birthDate, other.birthDate)
-                && Objects.equals(phone, other.phone)
+        return Objects.equals(birthDate, other.birthDate)
                 && Objects.equals(email, other.email)
                 && Objects.equals(address, other.address)
                 && totalSpent.compareTo(other.totalSpent) == 0;
@@ -393,16 +277,6 @@ public class Client {
 
     @Override
     public int hashCode() {
-        return Objects.hash(
-                id,
-                lastName,
-                firstName,
-                patronymic,
-                birthDate,
-                phone,
-                email,
-                address,
-                totalSpent.stripTrailingZeros()
-        );
+        return Objects.hash(super.hashCode(), birthDate, email, address, totalSpent.stripTrailingZeros());
     }
 }

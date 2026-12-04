@@ -130,6 +130,12 @@ public class ClientShort {
         this.phone = phone.trim();
     }
 
+    public String getFullName() {
+        return patronymic.isEmpty()
+                ? lastName + " " + firstName
+                : lastName + " " + firstName + " " + patronymic;
+    }
+
     public String getShortFullName() {
         StringBuilder sb = new StringBuilder();
         sb.append(lastName).append(' ').append(firstName.charAt(0)).append('.');
@@ -140,7 +146,7 @@ public class ClientShort {
     }
 
     public String toShortString() {
-        return String.format("ClientShort[#%d] %s | Тел: %s", id, getShortFullName(), phone);
+        return String.format("%s[#%d] %s | Тел: %s", getClass().getSimpleName(), id, getShortFullName(), phone);
     }
 
     @Override
