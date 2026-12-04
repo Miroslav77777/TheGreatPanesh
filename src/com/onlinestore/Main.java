@@ -17,14 +17,14 @@ public class Main {
         System.out.println("=== 1. Создание клиентов разными конструкторами ===");
         Client client1 = new Client(
                 client1Id,
-                "Иванов",
-                "Иван",
-                "Иванович",
+                "Анокв",
+                "Мирослав",
+                "Александрович",
                 LocalDate.of(1995, 5, 15),
                 "+79991234567",
-                "ivanov@example.com",
+                "ankov@example.com",
                 "г. Краснодар, ул. Красная, д. 10",
-                new BigDecimal("6500.00")
+                new BigDecimal("1200000.00")
         );
 
         Client clientFromJson = new Client(
@@ -66,7 +66,7 @@ public class Main {
 
         System.out.println("\n=== 4. Проверка валидации инвариантов ===");
         try {
-            new Client("not-a-uuid;Иванов;Иван;;1995-05-15;+79991234567;ivanov@example.com;г. Краснодар, ул. Красная, д. 10;0");
+            new Client("some-shit;Иванов;Иван;;1995-05-15;+79991234567;ivanov@example.com;г. Краснодар, ул. Красная, д. 10;0");
         } catch (IllegalArgumentException e) {
             System.out.println("Невалидный UUID отклонён: " + e.getMessage());
         }
