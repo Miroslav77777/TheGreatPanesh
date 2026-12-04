@@ -1,11 +1,12 @@
 package com.onlinestore.model;
 
 import java.util.Objects;
+import java.util.UUID;
 import java.util.regex.Pattern;
 
 /**
  * Краткая версия сущности «Клиент»:
- * содержит идентификатор, ФИО (с выводом в формате «Фамилия И. О.») и один контакт (телефон).
+ * содержит идентификатор (UUID), ФИО (с выводом в формате «Фамилия И. О.») и один контакт (телефон).
  */
 public class ClientShort {
     private static final int MIN_NAME_LENGTH = 2;
@@ -14,13 +15,13 @@ public class ClientShort {
     private static final Pattern NAME_PATTERN = Pattern.compile("^[А-ЯЁA-Z][а-яёa-z]+(-[А-ЯЁA-Z][а-яёa-z]+)?$");
     private static final Pattern PHONE_PATTERN = Pattern.compile("^\\+7\\d{10}$");
 
-    private int id;
+    private UUID id;
     private String lastName;
     private String firstName;
     private String patronymic;
     private String phone;
 
-    public ClientShort(int id, String lastName, String firstName, String patronymic, String phone) {
+    public ClientShort(UUID id, String lastName, String firstName, String patronymic, String phone) {
         setId(id);
         setLastName(lastName);
         setFirstName(firstName);
@@ -65,8 +66,20 @@ public class ClientShort {
                 && NAME_PATTERN.matcher(trimmed).matches();
     }
 
-    public static boolean validateId(int id) {
-        return id > 0;
+    public static boolean validateId(UUID id) {
+        return id != null;
+    }
+
+    public static boolean validateId(String rawId) {
+        if (rawId == null || rawId.isBlank()) {
+            return false;
+        }
+        try {
+            UUID.fromString(rawId.trim());
+            return true;
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
     }
 
     public static boolean validateLastName(String lastName) {
@@ -85,12 +98,12 @@ public class ClientShort {
         return matchesPattern(phone, PHONE_PATTERN);
     }
 
-    public int getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(int id) {
-        requireValid(validateId(id), "Идентификатор клиента должен быть положительным числом.");
+    public void setId(UUID id) {
+        requireValid(validateId(id), "Идентификатор клиента (UUID) не может быть null.");
         this.id = id;
     }
 
@@ -146,7 +159,7 @@ public class ClientShort {
     }
 
     public String toShortString() {
-        return String.format("%s[#%d] %s | Тел: %s", getClass().getSimpleName(), id, getShortFullName(), phone);
+        return String.format("%s[#%s] %s | Тел: %s", getClass().getSimpleName(), id, getShortFullName(), phone);
     }
 
     @Override
@@ -163,7 +176,7 @@ public class ClientShort {
             return false;
         }
         ClientShort other = (ClientShort) o;
-        return id == other.id
+        return Objects.equals(id, other.id)
                 && Objects.equals(lastName, other.lastName)
                 && Objects.equals(firstName, other.firstName)
                 && Objects.equals(patronymic, other.patronymic)

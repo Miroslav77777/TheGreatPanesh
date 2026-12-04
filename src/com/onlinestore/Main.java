@@ -6,12 +6,17 @@ import com.onlinestore.model.ClientShort;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Map;
+import java.util.UUID;
 
 public class Main {
     public static void main(String[] args) {
+        UUID client1Id = UUID.fromString("550e8400-e29b-41d4-a716-446655440001");
+        UUID client2Id = UUID.fromString("550e8400-e29b-41d4-a716-446655440002");
+        UUID client3Id = UUID.randomUUID();
+
         System.out.println("=== 1. Создание клиентов разными конструкторами ===");
         Client client1 = new Client(
-                1,
+                client1Id,
                 "Иванов",
                 "Иван",
                 "Иванович",
@@ -23,17 +28,17 @@ public class Main {
         );
 
         Client clientFromJson = new Client(
-                "{\"id\": 1, \"lastName\": \"Иванов\", \"firstName\": \"Иван\", \"patronymic\": \"Иванович\", " +
+                "{\"id\": \"550e8400-e29b-41d4-a716-446655440001\", \"lastName\": \"Иванов\", \"firstName\": \"Иван\", \"patronymic\": \"Иванович\", " +
                 "\"birthDate\": \"1995-05-15\", \"phone\": \"+79991234567\", \"email\": \"ivanov@example.com\", " +
                 "\"address\": \"г. Краснодар, ул. Красная, д. 10\", \"totalSpent\": 6500}"
         );
 
         Client clientFromString = new Client(
-                "2;Петрова;Анна;Сергеевна;1998-11-20;+79187654321;petrova@example.com;г. Краснодар, ул. Ставропольская, д. 45;3200.50"
+                client2Id + ";Петрова;Анна;Сергеевна;1998-11-20;+79187654321;petrova@example.com;г. Краснодар, ул. Ставропольская, д. 45;3200.50"
         );
 
         Client clientFromMap = new Client(Map.of(
-                "id", "3",
+                "id", client3Id.toString(),
                 "lastName", "Кузнецова",
                 "firstName", "Мария",
                 "birthDate", "2001-07-04",
@@ -61,9 +66,9 @@ public class Main {
 
         System.out.println("\n=== 4. Проверка валидации инвариантов ===");
         try {
-            new Client("4;123Invalid;Иван;;2020-01-01;bad-phone;bad-email;short;-50");
+            new Client("not-a-uuid;Иванов;Иван;;1995-05-15;+79991234567;ivanov@example.com;г. Краснодар, ул. Красная, д. 10;0");
         } catch (IllegalArgumentException e) {
-            System.out.println("Невалидный объект отклонён: " + e.getMessage());
+            System.out.println("Невалидный UUID отклонён: " + e.getMessage());
         }
     }
 }

@@ -12,7 +12,7 @@
     <mxCell id="c_r1_k" value="PK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="c_row1">
       <mxGeometry width="40" height="30" as="geometry"/>
     </mxCell>
-    <mxCell id="c_r1_v" value="client_id : INT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="c_row1">
+    <mxCell id="c_r1_v" value="client_id : UUID" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="c_row1">
       <mxGeometry x="40" width="220" height="30" as="geometry"/>
     </mxCell>
 
@@ -105,7 +105,7 @@
     <mxCell id="s_r2_k" value="FK" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=2;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="s_row2">
       <mxGeometry width="40" height="30" as="geometry"/>
     </mxCell>
-    <mxCell id="s_r2_v" value="client_id : INT" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="s_row2">
+    <mxCell id="s_r2_v" value="client_id : UUID" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" vertex="1" parent="s_row2">
       <mxGeometry x="40" width="200" height="30" as="geometry"/>
     </mxCell>
 

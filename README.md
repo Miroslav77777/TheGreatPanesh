@@ -50,7 +50,7 @@
 ```mermaid
 erDiagram
     CLIENTS {
-        int client_id PK
+        uuid client_id PK
         varchar last_name
         varchar first_name
         varchar patronymic
@@ -69,7 +69,7 @@ erDiagram
 
     SALES {
         int sale_id PK
-        int client_id FK
+        uuid client_id FK
         date sale_date
         date delivery_date
     }
@@ -95,7 +95,7 @@ erDiagram
 ### Выбранные поля класса `Client`
 | Поле | Тип | Описание |
 |---|---|---|
-| `id` | `int` | Уникальный идентификатор клиента (> 0) |
+| `id` | `UUID` | Уникальный идентификатор клиента (UUID) |
 | `lastName` | `String` | Фамилия |
 | `firstName` | `String` | Имя |
 | `patronymic` | `String` | Отчество (может быть пустым) |
@@ -118,23 +118,24 @@ classDiagram
         -int MAX_NAME_LENGTH$
         -Pattern NAME_PATTERN$
         -Pattern PHONE_PATTERN$
-        -int id
+        -UUID id
         -String lastName
         -String firstName
         -String patronymic
         -String phone
-        +ClientShort(int id, String lastName, String firstName, String patronymic, String phone)
+        +ClientShort(UUID id, String lastName, String firstName, String patronymic, String phone)
         +ClientShort(Client client)
         #requireValid(boolean isValid, String errorMessage)$ void
         #matchesPattern(String value, Pattern pattern)$ boolean
         -isValidNamePart(String value, boolean required)$ boolean
-        +validateId(int id)$ boolean
+        +validateId(UUID id)$ boolean
+        +validateId(String rawId)$ boolean
         +validateLastName(String lastName)$ boolean
         +validateFirstName(String firstName)$ boolean
         +validatePatronymic(String patronymic)$ boolean
         +validatePhone(String phone)$ boolean
-        +getId() int
-        +setId(int id) void
+        +getId() UUID
+        +setId(UUID id) void
         +getLastName() String
         +setLastName(String lastName) void
         +getFirstName() String
@@ -160,8 +161,8 @@ classDiagram
         -String email
         -String address
         -BigDecimal totalSpent
-        +Client(int id, String lastName, String firstName, String patronymic, LocalDate birthDate, String phone, String email, String address, BigDecimal totalSpent)
-        +Client(int id, String lastName, String firstName, String patronymic, LocalDate birthDate, String phone, String email, String address)
+        +Client(UUID id, String lastName, String firstName, String patronymic, LocalDate birthDate, String phone, String email, String address, BigDecimal totalSpent)
+        +Client(UUID id, String lastName, String firstName, String patronymic, LocalDate birthDate, String phone, String email, String address)
         +Client(Map~String, String~ fields)
         +Client(String rawData)
         +Client(String delimitedData, String delimiter)

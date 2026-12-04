@@ -7,6 +7,7 @@ import java.time.format.DateTimeParseException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -34,7 +35,7 @@ public class Client extends ClientShort {
     private BigDecimal totalSpent;
 
     public Client(
-            int id,
+            UUID id,
             String lastName,
             String firstName,
             String patronymic,
@@ -55,7 +56,7 @@ public class Client extends ClientShort {
      * Перегрузка конструктора для нового клиента (начальная сумма покупок равна 0).
      */
     public Client(
-            int id,
+            UUID id,
             String lastName,
             String firstName,
             String patronymic,
@@ -153,12 +154,9 @@ public class Client extends ClientShort {
         return value;
     }
 
-    private static int parseId(String rawId) {
-        try {
-            return Integer.parseInt(rawId.trim());
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Некорректный числовой формат id: " + rawId, e);
-        }
+    private static UUID parseId(String rawId) {
+        requireValid(validateId(rawId), "Некорректный формат UUID для id: " + rawId);
+        return UUID.fromString(rawId.trim());
     }
 
     private static LocalDate parseBirthDate(String rawDate) {
@@ -252,7 +250,7 @@ public class Client extends ClientShort {
                 ? String.format("Постоянный (скидка %s%%)", getDiscountPercent())
                 : "Обычный (скидка 0%)";
         return String.format(
-                "Client{id=%d, fullName='%s', birthDate=%s, phone='%s', email='%s', address='%s', totalSpent=%s руб., status='%s'}",
+                "Client{id=%s, fullName='%s', birthDate=%s, phone='%s', email='%s', address='%s', totalSpent=%s руб., status='%s'}",
                 getId(), getFullName(), birthDate, getPhone(), email, address, totalSpent, status
         );
     }

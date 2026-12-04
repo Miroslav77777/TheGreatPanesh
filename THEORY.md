@@ -9,7 +9,7 @@
 - **Как создать объект в Java**:
   1. С помощью оператора `new` и вызова конструктора:
      ```java
-     Client client = new Client(1, "Иванов", "Иван", "Иванович",
+     Client client = new Client(UUID.randomUUID(), "Иванов", "Иван", "Иванович",
              LocalDate.of(1995, 5, 15), "+79991234567",
              "ivanov@example.com", "г. Краснодар, ул. Красная, д. 10",
              new BigDecimal("6500.00"));
