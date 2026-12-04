@@ -7,11 +7,18 @@ import java.util.regex.Pattern;
 
 /**
  * Полный класс сущности «Клиент» интернет-магазина.
- * Обеспечивает инкапсуляцию всех полей и валидацию инвариантов.
+ * Обеспечивает инкапсуляцию всех полей и валидацию инвариантов без дублирования кода.
  */
 public class Client {
     public static final BigDecimal REGULAR_CLIENT_THRESHOLD = new BigDecimal("5000.00");
     public static final BigDecimal REGULAR_DISCOUNT_PERCENT = new BigDecimal("2.0");
+
+    private static final int MIN_NAME_LENGTH = 2;
+    private static final int MAX_NAME_LENGTH = 50;
+    private static final int MIN_ADDRESS_LENGTH = 5;
+    private static final int MAX_ADDRESS_LENGTH = 200;
+    private static final int MIN_CLIENT_AGE_YEARS = 14;
+    private static final int MAX_CLIENT_AGE_YEARS = 120;
 
     private static final Pattern NAME_PATTERN = Pattern.compile("^[А-ЯЁA-Z][а-яёa-z]+(-[А-ЯЁA-Z][а-яёa-z]+)?$");
     private static final Pattern PHONE_PATTERN = Pattern.compile("^\\+7\\d{10}$");
@@ -38,43 +45,35 @@ public class Client {
             String address,
             BigDecimal totalSpent
     ) {
-        if (!validateId(id)) {
-            throw new IllegalArgumentException("Идентификатор клиента должен быть положительным числом.");
-        }
-        if (!validateLastName(lastName)) {
-            throw new IllegalArgumentException("Некорректная фамилия: " + lastName);
-        }
-        if (!validateFirstName(firstName)) {
-            throw new IllegalArgumentException("Некорректное имя: " + firstName);
-        }
-        if (!validatePatronymic(patronymic)) {
-            throw new IllegalArgumentException("Некорректное отчество: " + patronymic);
-        }
-        if (!validateBirthDate(birthDate)) {
-            throw new IllegalArgumentException("Некорректная дата рождения: " + birthDate);
-        }
-        if (!validatePhone(phone)) {
-            throw new IllegalArgumentException("Некорректный номер телефона (ожидается +7XXXXXXXXXX): " + phone);
-        }
-        if (!validateEmail(email)) {
-            throw new IllegalArgumentException("Некорректный адрес электронной почты: " + email);
-        }
-        if (!validateAddress(address)) {
-            throw new IllegalArgumentException("Некорректный адрес: " + address);
-        }
-        if (!validateTotalSpent(totalSpent)) {
-            throw new IllegalArgumentException("Сумма покупок не может быть null или отрицательной: " + totalSpent);
-        }
+        setId(id);
+        setLastName(lastName);
+        setFirstName(firstName);
+        setPatronymic(patronymic);
+        setBirthDate(birthDate);
+        setPhone(phone);
+        setEmail(email);
+        setAddress(address);
+        setTotalSpent(totalSpent);
+    }
 
-        this.id = id;
-        this.lastName = lastName.trim();
-        this.firstName = firstName.trim();
-        this.patronymic = (patronymic == null || patronymic.isBlank()) ? "" : patronymic.trim();
-        this.birthDate = birthDate;
-        this.phone = phone.trim();
-        this.email = email.trim();
-        this.address = address.trim();
-        this.totalSpent = totalSpent.setScale(2, RoundingMode.HALF_UP);
+    private static void requireValid(boolean isValid, String errorMessage) {
+        if (!isValid) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+    }
+
+    private static boolean matchesPattern(String value, Pattern pattern) {
+        return value != null && !value.isBlank() && pattern.matcher(value.trim()).matches();
+    }
+
+    private static boolean isValidNamePart(String value, boolean required) {
+        if (value == null || value.isBlank()) {
+            return !required;
+        }
+        String trimmed = value.trim();
+        return trimmed.length() >= MIN_NAME_LENGTH
+                && trimmed.length() <= MAX_NAME_LENGTH
+                && NAME_PATTERN.matcher(trimmed).matches();
     }
 
     public static boolean validateId(int id) {
@@ -82,27 +81,15 @@ public class Client {
     }
 
     public static boolean validateLastName(String lastName) {
-        if (lastName == null || lastName.isBlank()) {
-            return false;
-        }
-        String trimmed = lastName.trim();
-        return trimmed.length() >= 2 && trimmed.length() <= 50 && NAME_PATTERN.matcher(trimmed).matches();
+        return isValidNamePart(lastName, true);
     }
 
     public static boolean validateFirstName(String firstName) {
-        if (firstName == null || firstName.isBlank()) {
-            return false;
-        }
-        String trimmed = firstName.trim();
-        return trimmed.length() >= 2 && trimmed.length() <= 50 && NAME_PATTERN.matcher(trimmed).matches();
+        return isValidNamePart(firstName, true);
     }
 
     public static boolean validatePatronymic(String patronymic) {
-        if (patronymic == null || patronymic.isBlank()) {
-            return true;
-        }
-        String trimmed = patronymic.trim();
-        return trimmed.length() >= 2 && trimmed.length() <= 50 && NAME_PATTERN.matcher(trimmed).matches();
+        return isValidNamePart(patronymic, false);
     }
 
     public static boolean validateBirthDate(LocalDate birthDate) {
@@ -110,21 +97,16 @@ public class Client {
             return false;
         }
         LocalDate today = LocalDate.now();
-        return !birthDate.isAfter(today.minusYears(14)) && !birthDate.isBefore(today.minusYears(120));
+        return !birthDate.isAfter(today.minusYears(MIN_CLIENT_AGE_YEARS))
+                && !birthDate.isBefore(today.minusYears(MAX_CLIENT_AGE_YEARS));
     }
 
     public static boolean validatePhone(String phone) {
-        if (phone == null || phone.isBlank()) {
-            return false;
-        }
-        return PHONE_PATTERN.matcher(phone.trim()).matches();
+        return matchesPattern(phone, PHONE_PATTERN);
     }
 
     public static boolean validateEmail(String email) {
-        if (email == null || email.isBlank()) {
-            return false;
-        }
-        return EMAIL_PATTERN.matcher(email.trim()).matches();
+        return matchesPattern(email, EMAIL_PATTERN);
     }
 
     public static boolean validateAddress(String address) {
@@ -132,7 +114,7 @@ public class Client {
             return false;
         }
         String trimmed = address.trim();
-        return trimmed.length() >= 5 && trimmed.length() <= 200;
+        return trimmed.length() >= MIN_ADDRESS_LENGTH && trimmed.length() <= MAX_ADDRESS_LENGTH;
     }
 
     public static boolean validateTotalSpent(BigDecimal totalSpent) {
@@ -144,9 +126,7 @@ public class Client {
     }
 
     public void setId(int id) {
-        if (!validateId(id)) {
-            throw new IllegalArgumentException("Идентификатор клиента должен быть положительным числом.");
-        }
+        requireValid(validateId(id), "Идентификатор клиента должен быть положительным числом.");
         this.id = id;
     }
 
@@ -155,9 +135,7 @@ public class Client {
     }
 
     public void setLastName(String lastName) {
-        if (!validateLastName(lastName)) {
-            throw new IllegalArgumentException("Некорректная фамилия: " + lastName);
-        }
+        requireValid(validateLastName(lastName), "Некорректная фамилия: " + lastName);
         this.lastName = lastName.trim();
     }
 
@@ -166,9 +144,7 @@ public class Client {
     }
 
     public void setFirstName(String firstName) {
-        if (!validateFirstName(firstName)) {
-            throw new IllegalArgumentException("Некорректное имя: " + firstName);
-        }
+        requireValid(validateFirstName(firstName), "Некорректное имя: " + firstName);
         this.firstName = firstName.trim();
     }
 
@@ -177,9 +153,7 @@ public class Client {
     }
 
     public void setPatronymic(String patronymic) {
-        if (!validatePatronymic(patronymic)) {
-            throw new IllegalArgumentException("Некорректное отчество: " + patronymic);
-        }
+        requireValid(validatePatronymic(patronymic), "Некорректное отчество: " + patronymic);
         this.patronymic = (patronymic == null || patronymic.isBlank()) ? "" : patronymic.trim();
     }
 
@@ -188,9 +162,7 @@ public class Client {
     }
 
     public void setBirthDate(LocalDate birthDate) {
-        if (!validateBirthDate(birthDate)) {
-            throw new IllegalArgumentException("Некорректная дата рождения: " + birthDate);
-        }
+        requireValid(validateBirthDate(birthDate), "Некорректная дата рождения: " + birthDate);
         this.birthDate = birthDate;
     }
 
@@ -199,9 +171,7 @@ public class Client {
     }
 
     public void setPhone(String phone) {
-        if (!validatePhone(phone)) {
-            throw new IllegalArgumentException("Некорректный номер телефона (ожидается +7XXXXXXXXXX): " + phone);
-        }
+        requireValid(validatePhone(phone), "Некорректный номер телефона (ожидается +7XXXXXXXXXX): " + phone);
         this.phone = phone.trim();
     }
 
@@ -210,9 +180,7 @@ public class Client {
     }
 
     public void setEmail(String email) {
-        if (!validateEmail(email)) {
-            throw new IllegalArgumentException("Некорректный адрес электронной почты: " + email);
-        }
+        requireValid(validateEmail(email), "Некорректный адрес электронной почты: " + email);
         this.email = email.trim();
     }
 
@@ -221,9 +189,7 @@ public class Client {
     }
 
     public void setAddress(String address) {
-        if (!validateAddress(address)) {
-            throw new IllegalArgumentException("Некорректный адрес: " + address);
-        }
+        requireValid(validateAddress(address), "Некорректный адрес: " + address);
         this.address = address.trim();
     }
 
@@ -232,9 +198,7 @@ public class Client {
     }
 
     public void setTotalSpent(BigDecimal totalSpent) {
-        if (!validateTotalSpent(totalSpent)) {
-            throw new IllegalArgumentException("Сумма покупок не может быть null или отрицательной: " + totalSpent);
-        }
+        requireValid(validateTotalSpent(totalSpent), "Сумма покупок не может быть null или отрицательной: " + totalSpent);
         this.totalSpent = totalSpent.setScale(2, RoundingMode.HALF_UP);
     }
 
